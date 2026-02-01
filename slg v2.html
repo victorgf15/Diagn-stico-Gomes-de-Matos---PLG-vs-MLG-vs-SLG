@@ -1,0 +1,467 @@
+<!doctype html>
+<html lang="pt-br">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Diagnóstico PLG vs SLG vs MLG — Gomes de Matos Consultoria</title>
+
+  <style>
+    :root{
+      /* Paleta (aprox. extraída da logo) */
+      --bg:#0b0b0d;
+      --card:#141418;
+      --line:#2a2a31;
+
+      --text:#f4f4f6;
+      --muted:#b7b7bd;
+
+      --accent:#dd3031; /* vermelho da marca (aprox.) */
+      --accentSoft: rgba(221,48,49,.18);
+      --accentLine: rgba(221,48,49,.45);
+
+      --grayBrand:#5a5959;
+    }
+
+    *{box-sizing:border-box;}
+    body{
+      margin:0;
+      font-family:system-ui,-apple-system,Segoe UI,Roboto,Ubuntu,Cantarell,Noto Sans,sans-serif;
+      background:linear-gradient(180deg,#070708, var(--bg));
+      color:var(--text);
+    }
+
+    .wrap{max-width:980px;margin:0 auto;padding:26px 16px 56px;}
+
+    .top{
+      display:flex;
+      gap:14px;
+      align-items:center;
+      justify-content:space-between;
+      flex-wrap:wrap;
+      margin-bottom:10px;
+    }
+
+    .brand{
+      display:flex;
+      align-items:center;
+      gap:12px;
+      flex-wrap:wrap;
+    }
+
+    .brand img{
+      height:64px;
+      width:auto;
+      border-radius:10px;
+      background:transparent;
+      display:block;
+    }
+
+    .pill{
+      display:inline-flex;
+      align-items:center;
+      gap:8px;
+      padding:6px 10px;
+      border-radius:999px;
+      background:var(--accentSoft);
+      border:1px solid var(--accentLine);
+      color:var(--text);
+      font-size:12px;
+      font-weight:700;
+    }
+
+    h1{font-size:26px;margin:6px 0 0;}
+    p{color:var(--muted);line-height:1.45;margin:8px 0;}
+
+    .card{
+      background:rgba(20,20,24,.92);
+      border:1px solid var(--line);
+      border-radius:16px;
+      padding:18px;
+      margin:14px 0;
+    }
+
+    fieldset{
+      border:1px solid var(--line);
+      border-radius:16px;
+      padding:14px;
+      margin:14px 0;
+    }
+
+    legend{
+      padding:0 8px;
+      color:#ffffff;
+      font-weight:800;
+    }
+
+    .opt{
+      display:flex;
+      gap:10px;
+      align-items:flex-start;
+      margin:10px 0;
+      padding:10px;
+      border-radius:12px;
+      border:1px solid transparent;
+    }
+
+    .opt:hover{
+      border-color:var(--line);
+      background:rgba(255,255,255,.03);
+    }
+
+    .opt input{
+      margin-top:2px;
+      accent-color: var(--accent);
+    }
+
+    .opt b{display:block;margin-bottom:2px;}
+    .small{font-size:12px;color:var(--muted);}
+
+    .btns{
+      display:flex;
+      gap:10px;
+      flex-wrap:wrap;
+      margin-top:12px;
+    }
+
+    button{
+      appearance:none;
+      border:1px solid var(--line);
+      background:#0f0f12;
+      color:var(--text);
+      padding:12px 14px;
+      border-radius:14px;
+      cursor:pointer;
+      font-weight:800;
+    }
+
+    button.primary{
+      background:var(--accent);
+      border-color:transparent;
+      color:#fff;
+    }
+
+    button.primary:hover{filter:brightness(1.03);}
+    button:disabled{opacity:.55;cursor:not-allowed;}
+
+    .badge{
+      display:inline-flex;
+      align-items:center;
+      gap:8px;
+      padding:7px 11px;
+      border-radius:999px;
+      border:1px solid var(--line);
+      background:rgba(255,255,255,.03);
+      color:var(--text);
+      font-size:12px;
+      font-weight:800;
+    }
+
+    .hr{height:1px;background:var(--line);margin:14px 0;}
+
+    .grid3{
+      display:grid;
+      grid-template-columns:1fr 1fr 1fr;
+      gap:10px;
+    }
+    @media (max-width:760px){
+      .grid3{grid-template-columns:1fr;}
+      .brand img{height:54px;}
+    }
+
+    .kpi{
+      border:1px solid var(--line);
+      border-radius:14px;
+      padding:12px;
+      background:rgba(255,255,255,.02);
+    }
+    .kpi .n{font-size:22px;font-weight:900;}
+    .note{font-size:12px;color:var(--muted);}
+
+    .ok{color:#92ffb5;}
+    .warn{color:#ffd27a;}
+
+    ul{margin:8px 0 0 18px;}
+    li{margin:6px 0;color:var(--text);}
+  </style>
+</head>
+
+<body>
+  <div class="wrap">
+    <div class="top">
+      <div class="brand">
+        <!-- IMPORTANTE: deixe o arquivo "Logo GMC.png" na mesma pasta deste HTML -->
+        <img src="Logo GMC.png" alt="Gomes de Matos Consultoria" />
+        <div>
+          <div class="pill">Gomes de Matos Consultoria</div>
+          <h1>Diagnóstico: PLG, SLG ou MLG</h1>
+          <p class="small">Formulário + conclusão, para identificar o modelo dominante (e o complementar).</p>
+        </div>
+      </div>
+    </div>
+
+    <div class="card">
+      <p><b>Como usar:</b> responda pensando no que mais gera resultado hoje (não no que você quer fazer no futuro).</p>
+      <p class="note">Este diagnóstico aponta o modelo mais dominante. É normal existir mistura (modelo híbrido).</p>
+    </div>
+
+    <form id="quiz">
+      <fieldset>
+        <legend>1) Como a maioria dos novos clientes chega até você?</legend>
+        <label class="opt">
+          <input type="radio" name="q1" value="plg" required />
+          <div><b>Por uso do produto, indicação e recomendação</b><span class="small">Autoatendimento e efeito orgânico.</span></div>
+        </label>
+        <label class="opt">
+          <input type="radio" name="q1" value="slg" />
+          <div><b>Por time de vendas (prospecção, reunião, negociação)</b><span class="small">Vendedor move o cliente no funil.</span></div>
+        </label>
+        <label class="opt">
+          <input type="radio" name="q1" value="mlg" />
+          <div><b>Por campanhas e canais de marketing</b><span class="small">Marketing gera demanda e alimenta vendas.</span></div>
+        </label>
+      </fieldset>
+
+      <fieldset>
+        <legend>2) O produto “se vende sozinho” no começo?</legend>
+        <label class="opt">
+          <input type="radio" name="q2" value="plg" required />
+          <div><b>Sim</b><span class="small">O cliente consegue ter valor antes de falar com alguém.</span></div>
+        </label>
+        <label class="opt">
+          <input type="radio" name="q2" value="slg" />
+          <div><b>Não</b><span class="small">Precisa de explicação, proposta, negociação ou consultoria.</span></div>
+        </label>
+        <label class="opt">
+          <input type="radio" name="q2" value="mlg" />
+          <div><b>Em parte</b><span class="small">Marca e comunicação abrem portas, mas pode ter vendedor.</span></div>
+        </label>
+      </fieldset>
+
+      <fieldset>
+        <legend>3) Como é o ciclo de decisão típico?</legend>
+        <label class="opt">
+          <input type="radio" name="q3" value="plg" required />
+          <div><b>Curto (ou quase sem ciclo)</b><span class="small">Compra rápida e autoatendida.</span></div>
+        </label>
+        <label class="opt">
+          <input type="radio" name="q3" value="slg" />
+          <div><b>Longo</b><span class="small">Múltiplas reuniões, aprovação e negociação.</span></div>
+        </label>
+        <label class="opt">
+          <input type="radio" name="q3" value="mlg" />
+          <div><b>Moderado</b><span class="small">Lead qualificado, poucas interações, decisão ainda rápida.</span></div>
+        </label>
+      </fieldset>
+
+      <fieldset>
+        <legend>4) Como a empresa mais cresce dentro da base?</legend>
+        <label class="opt">
+          <input type="radio" name="q4" value="plg" required />
+          <div><b>Upgrade dentro do produto</b><span class="small">Plano maior, add-ons, expansão “no clique”.</span></div>
+        </label>
+        <label class="opt">
+          <input type="radio" name="q4" value="slg" />
+          <div><b>Up-sell por relacionamento comercial</b><span class="small">Conta expande por vendedor/atendimento consultivo.</span></div>
+        </label>
+        <label class="opt">
+          <input type="radio" name="q4" value="mlg" />
+          <div><b>Cross-sell e up-sell por campanhas</b><span class="small">Réguas, CRM, comunicação e ofertas.</span></div>
+        </label>
+      </fieldset>
+
+      <fieldset>
+        <legend>5) Onde está a maior dependência para bater meta?</legend>
+        <label class="opt">
+          <input type="radio" name="q5" value="plg" required />
+          <div><b>Produto e experiência</b><span class="small">Onboarding, ativação, uso e retenção.</span></div>
+        </label>
+        <label class="opt">
+          <input type="radio" name="q5" value="slg" />
+          <div><b>Vendas</b><span class="small">SDR/closer, negociação, follow-up.</span></div>
+        </label>
+        <label class="opt">
+          <input type="radio" name="q5" value="mlg" />
+          <div><b>Marketing</b><span class="small">Marca, campanhas, geração de leads e tráfego.</span></div>
+        </label>
+      </fieldset>
+
+      <fieldset>
+        <legend>6) Você usa teste, freemium ou demonstração autoatendida?</legend>
+        <label class="opt">
+          <input type="radio" name="q6" value="plg" required />
+          <div><b>Sim, é parte central do funil</b><span class="small">O produto entrega valor antes do contrato.</span></div>
+        </label>
+        <label class="opt">
+          <input type="radio" name="q6" value="mlg" />
+          <div><b>Existe, mas é mais apoio</b><span class="small">Ajuda a converter leads de campanhas.</span></div>
+        </label>
+        <label class="opt">
+          <input type="radio" name="q6" value="slg" />
+          <div><b>Não (ou é raro)</b><span class="small">A venda depende de conversa e proposta.</span></div>
+        </label>
+      </fieldset>
+
+      <fieldset>
+        <legend>7) Em geral, como você vê o CAC?</legend>
+        <label class="opt">
+          <input type="radio" name="q7" value="plg" required />
+          <div><b>Geralmente mais baixo</b><span class="small">Muita aquisição orgânica e por recomendação.</span></div>
+        </label>
+        <label class="opt">
+          <input type="radio" name="q7" value="mlg" />
+          <div><b>Moderado</b><span class="small">CAC cresce com mídia, mas fecha com boa taxa.</span></div>
+        </label>
+        <label class="opt">
+          <input type="radio" name="q7" value="slg" />
+          <div><b>Mais alto</b><span class="small">Time de vendas e ciclo longo aumentam custo.</span></div>
+        </label>
+      </fieldset>
+
+      <div class="btns">
+        <button class="primary" type="submit">Ver diagnóstico</button>
+        <button type="button" id="resetBtn">Limpar</button>
+        <button type="button" id="copyBtn" disabled>Copiar resumo</button>
+      </div>
+    </form>
+
+    <div id="result" class="card" style="display:none;">
+      <div class="badge" id="badge"></div>
+      <div class="hr"></div>
+
+      <div class="grid3">
+        <div class="kpi"><div class="small">Score PLG</div><div class="n" id="sPlg">0</div></div>
+        <div class="kpi"><div class="small">Score SLG</div><div class="n" id="sSlg">0</div></div>
+        <div class="kpi"><div class="small">Score MLG</div><div class="n" id="sMlg">0</div></div>
+      </div>
+
+      <div class="hr"></div>
+      <div id="why"></div>
+
+      <p class="note">
+        Se der “empate”, normalmente indica modelo híbrido. Use a receita atual como critério de desempate.
+      </p>
+    </div>
+
+    <p class="note">Todos os direitos reservados à Gomes de Matos Consultoria”.</p>
+  </div>
+
+  <script>
+    const form = document.getElementById('quiz');
+    const result = document.getElementById('result');
+    const resetBtn = document.getElementById('resetBtn');
+    const copyBtn = document.getElementById('copyBtn');
+    const badge = document.getElementById('badge');
+    const why = document.getElementById('why');
+
+    const sPlg = document.getElementById('sPlg');
+    const sSlg = document.getElementById('sSlg');
+    const sMlg = document.getElementById('sMlg');
+
+    const COMPANY = "Gomes de Matos Consultoria";
+
+    const labelMap = {
+      plg: {name:'PLG', full:'Product-Led Growth', hint:'Produto é a principal fonte de crescimento.'},
+      slg: {name:'SLG', full:'Sales-Led Growth', hint:'Vendas lidera o crescimento e move o funil.'},
+      mlg: {name:'MLG', full:'Marketing-Led Growth', hint:'Marketing lidera geração de demanda e crescimento.'}
+    };
+
+    const explanation = {
+      plg: [
+        'A aquisição tende a acontecer por uso, indicação e recomendação.',
+        'O cliente consegue ter valor antes de comprar (autoatendimento).',
+        'A expansão costuma acontecer com upgrade dentro do produto.'
+      ],
+      slg: [
+        'O crescimento é puxado por time de vendas e relacionamento.',
+        'Funciona bem quando a solução é complexa e precisa ser explicada.',
+        'O ciclo tende a ser mais longo e o CAC tende a ser mais alto.'
+      ],
+      mlg: [
+        'O marketing sustenta a geração de demanda e alimenta vendas.',
+        'O foco é marca, campanhas e comunicação conectadas ao comercial.',
+        'A expansão pode vir por réguas e campanhas ao longo do tempo.'
+      ]
+    };
+
+    function scoreFromAnswers(fd){
+      const scores = {plg:0, slg:0, mlg:0};
+      for (const [k,v] of fd.entries()){
+        if (k.startsWith('q')) scores[v] += 2; // peso base
+      }
+      return scores;
+    }
+
+    function winner(scores){
+      const entries = Object.entries(scores).sort((a,b)=>b[1]-a[1]);
+      const [topKey, topVal] = entries[0];
+      const [secKey, secVal] = entries[1];
+      const tie = topVal === secVal;
+      return {topKey, topVal, secKey, secVal, tie};
+    }
+
+    function render(scores, w){
+      sPlg.textContent = scores.plg;
+      sSlg.textContent = scores.slg;
+      sMlg.textContent = scores.mlg;
+
+      const main = labelMap[w.topKey];
+      const secondary = labelMap[w.secKey];
+
+      badge.textContent = w.tie
+        ? `Empate entre ${labelMap[w.topKey].name} e ${labelMap[w.secKey].name} — use a receita atual como critério de desempate`
+        : `${COMPANY}: modelo dominante = ${main.name} (${main.full})`;
+
+      const list = (key)=>`<ul>${explanation[key].map(x=>`<li>${x}</li>`).join('')}</ul>`;
+      const caution = w.tie
+        ? `<p class="warn"><b>Empate:</b> normalmente indica modelo híbrido. Sugestão: trate <b>${labelMap[w.topKey].name}</b> como dominante e <b>${labelMap[w.secKey].name}</b> como apoio.</p>`
+        : `<p class="ok"><b>Por que deu ${main.name}:</b></p>`;
+
+      why.innerHTML = `
+        ${caution}
+        ${list(w.topKey)}
+        <p class="note"><b>Segundo colocado:</b> ${secondary.name} — pode ser o modelo complementar.</p>
+      `;
+
+      result.style.display = 'block';
+      copyBtn.disabled = false;
+
+      const text = [
+        `Diagnóstico PLG/SLG/MLG`,
+        `Empresa: ${COMPANY}`,
+        `Resultado: ${w.tie ? 'Empate' : main.name}`,
+        `Scores: PLG=${scores.plg} | SLG=${scores.slg} | MLG=${scores.mlg}`,
+        `Modelo dominante: ${main.name} - ${main.hint}`,
+        `Modelo complementar: ${secondary.name} - ${secondary.hint}`
+      ].join('\n');
+
+      copyBtn.dataset.copy = text;
+      window.location.hash = '#resultado';
+    }
+
+    form.addEventListener('submit', (e)=>{
+      e.preventDefault();
+      const fd = new FormData(form);
+      const scores = scoreFromAnswers(fd);
+      const w = winner(scores);
+      render(scores, w);
+    });
+
+    resetBtn.addEventListener('click', ()=>{
+      form.reset();
+      result.style.display = 'none';
+      copyBtn.disabled = true;
+      window.location.hash = '';
+    });
+
+    copyBtn.addEventListener('click', async ()=>{
+      try{
+        await navigator.clipboard.writeText(copyBtn.dataset.copy || '');
+        copyBtn.textContent = 'Copiado!';
+        setTimeout(()=>copyBtn.textContent='Copiar resumo', 1200);
+      }catch(err){
+        alert('Não consegui copiar automaticamente. Copie manualmente o texto do resultado.');
+      }
+    });
+  </script>
+</body>
+</html>
